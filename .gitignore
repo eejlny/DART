@@ -1,0 +1,57 @@
+# DART repo: only the cmt_<n>_300 designs (A retiled in a memory-tile buffer, C collected
+# row-major in the memory tiles) and the scripts they use. The other variants in this folder
+# and all build outputs stay local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/cmt_256_300/
+!/cmt_512_300/
+!/cmt_1024_300/
+!/cmt_aie.sh
+!/run_aiesim_cmt.sh
+!/build_clast.sh
+# post-route phys_opt script used by build_clast.sh
+!/b1burst_1024_300/
+/b1burst_1024_300/*
+!/b1burst_1024_300/timing_fix/
+/b1burst_1024_300/timing_fix/*
+!/b1burst_1024_300/timing_fix/physopt.tcl
+
+# inside cmt_<n>_300: build folders and outputs
+/cmt_*/link/*
+!/cmt_*/link/link.cfg
+/cmt_*/package/
+/cmt_*/timing_fix/
+/cmt_*/aie/data/
+/cmt_*/linux_boot/BOOT.BIN
+build/
+build_*/
+Work/
+.Xil/
+w/
+aiesim_out/
+aiesimulator_output/
+pl_sample_counts
+
+*.xclbin
+*.xsa
+*.xo
+*.pdi
+*.o
+*.so
+*.a
+*.npy
+*.db
+*.wdb
+*.jou
+*.log
+*.out
+*.str
+__pycache__/
+*.pyc
+ISS_RPC_SERVER_PORT
+.AIE_SIM_CMD_LINE_OPTIONS
+*.aierun_summary
+Map_Report.csv
+throughput_info.json
