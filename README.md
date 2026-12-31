@@ -75,7 +75,7 @@ Both return a non-zero exit code on failure. Expected `aiesim` times:
 |---|---|---|
 | 256  | 24.1 | 56.9 |
 | 512  | 46.6 | 207.5 |
-| 1024 | 154.0 | 1836.7 |
+| 1024 | 156.0 | 1840.3 |
 
 ## Test on the TE0950 board
 
