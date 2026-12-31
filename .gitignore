@@ -5,18 +5,12 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/Makefile
+!/settings.sh.example
+!/scripts/
 !/cmt_256_300/
 !/cmt_512_300/
 !/cmt_1024_300/
-!/cmt_aie.sh
-!/run_aiesim_cmt.sh
-!/build_clast.sh
-# post-route phys_opt script used by build_clast.sh
-!/b1burst_1024_300/
-/b1burst_1024_300/*
-!/b1burst_1024_300/timing_fix/
-/b1burst_1024_300/timing_fix/*
-!/b1burst_1024_300/timing_fix/physopt.tcl
 
 # inside cmt_<n>_300: build folders and outputs
 /cmt_*/link/*

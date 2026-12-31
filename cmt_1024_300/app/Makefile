@@ -1,9 +1,11 @@
 # DART 1024 bare-metal host (A72 core 0), Vitis 2024.2 toolchain, same flags and
 # libraries as dart_app_component_1024, but built consistently against the 1024 BSP
 # and THIS folder's AIE build (graph headers and the generated aie_control.cpp).
-BSP   ?= /mnt/tmp/workspace_2026_rc/aie_a2z_pfm_ve2302_1024/export/aie_a2z_pfm_ve2302_1024/sw/standalone_psv_cortexa72_0
-GNU   ?= /tools/Xilinx/Vitis/2024.2/gnu/aarch64/lin/aarch64-none/bin
-AIET  ?= /tools/Xilinx/Vitis/2024.2/aietools
+# Standalone (bare-metal) BSP of the platform: set BSP in settings.sh.
+BSP   ?= $(error set BSP to the standalone_psv_cortexa72_0 BSP folder)
+VITIS ?= /tools/Xilinx/Vitis/2024.2
+GNU   ?= $(VITIS)/gnu/aarch64/lin/aarch64-none/bin
+AIET  ?= $(VITIS)/aietools
 AIE   ?= ../aie
 CTRL  ?= $(AIE)/build/Work/ps/c_rts/aie_control.cpp
 CXX    = $(GNU)/aarch64-none-elf-g++
