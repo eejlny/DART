@@ -6,12 +6,12 @@ set -euo pipefail
 . "$(dirname "$0")/common.sh"
 D=$(design_dir "$1"); need_platform
 mkdir -p "$D/package"; cd "$D/package"; rm -rf package package.build
-# A local package/package.cfg, if there is one, replaces the default options.
-if [ -f package.cfg ]; then grep -v '^ps_elf=' package.cfg > package.gen.cfg
-else printf 'temp_dir=package.build\nsave-temps=1\n\n[package]\nout_dir=package\nboot_mode=sd\n' > package.gen.cfg; fi
+# v++ --package can return an error after writing everything that is needed, so its exit
+# code is only reported: the callers check the files it must produce.
 pack() {
-  run_with "$VITIS_HW" "$PWD/package.log" v++ --platform "$PLATFORM" --target hw --package \
-    --config package.gen.cfg "$@" ../link/dart.xsa ../aie/build/libadf.a -o dart.xclbin
+  run_with "$VITIS_HW" "$PWD/package.log" v++ -p -t hw --platform "$PLATFORM" --save-temps \
+    --temp_dir package.build --package.out_dir package --package.boot_mode=sd "$@" \
+    ../link/dart.xsa ../aie/build/libadf.a -o dart.xclbin || log "v++ --package returned an error, checking its output"
 }
 if [ "$2" = baremetal ]; then
   log "packaging the bare-metal SD image, N=$1"
@@ -24,7 +24,7 @@ log "packaging for Linux, N=$1"
 pack --package.defer_aie_run --package.no_image
 sed "s#@DIR@#$D#" "$D/linux_boot/boot_linux.bif" > boot_linux.bif
 grep -oE 'file=[^ }]+' boot_linux.bif | cut -d= -f2 | while read -r f; do
-  [ -f "$f" ] || die "missing boot component: $f"
+  [ -f "$f" ] || die "missing boot component: $f (see $PWD/package.log)"
 done
-run_with "$VITIS_HW" "$PWD/bootgen.log" bootgen -arch versal -image boot_linux.bif -w -o "$D/linux_boot/BOOT.BIN"
+run_with "$VITIS_HW" "$PWD/bootgen.log" bootgen -arch versal -image boot_linux.bif -w on -o "$D/linux_boot/BOOT.BIN"
 log "boot image: $D/linux_boot/BOOT.BIN"
