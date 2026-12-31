@@ -1,21 +1,38 @@
 # DART
-GEMM on AIE-ML
 
-`C = A B` (int16, M = N = K = 256, 512, 1024) on 32 of the 34 AIE-ML compute tiles of the AMD
-Versal VE2302 (TE0950 board), as one row of 32 PEs. For each 64-row block of C, each tile
-computes a 64 x N/32 slice, accumulating over K in chunks.
+**DART (DMA-descriptor Accelerator for Retiled Tensors)** is an accelerator for matrix
+multiplication (GEMM) on AMD Versal AI Edge devices. It runs on the AI Engine-ML (AIE-ML) array
+of the VE2302 and has been tested on the Trenz TE0950 board.
+
+AI Engine kernels need their matrices split into small tiles, while applications store them row by
+row. Converting between the two layouts is usually done on the host CPU or in programmable logic
+(PL), which costs time and on-chip memory. DART does this conversion for the input A, and merges
+the result C back into row-major order, with the DMA engines of the AIE-ML **Memory Tiles**. This
+takes no time on the AIE cores and needs no large buffers in the PL.
+
+- `C = A B` with int16 matrices of 256, 512 and 1024
+- 32 of the 34 AIE-ML tiles, 8 Memory Tiles and no DSP slices
+- A, B and C all stay row-major in DDR; the host does no tiling
+- 6.9x to 18.2x faster than TEMPUS, which does the conversion in the PL, and 4.6x to 6.5x faster
+  than a PL-only design with DSP slices, on the same board
+
+This repository has the full source, the board platform, and the scripts to build and test DART.
+The design and its evaluation are described in the [paper](#paper).
+
+## How it works
+
+The 32 tiles work as one row of processing elements. For each 64-row block of C, each tile computes
+a 64 x N/32 slice, accumulating over K in chunks.
 
 - **A**: one PLIO fills a double-buffered memory-tile buffer (`matA_buf`), which retiles the
   row-major A for the kernels and broadcasts it to all 32 tiles.
 - **B**: one PLIO per tile (32). `dma_hls` reads B row-major from DDR and puts it in kernel
-  order with a small LUTRAM buffer.
+  order with a small LUTRAM buffer, so B can change at every run.
 - **C**: the 32 slices are collected in the memory tiles (`c_grp` -> `c_all`) and leave as
   row-major 64-row blocks on one 128-bit PLIO (`outC`).
 - **PL**: `dma_hls` (HLS, 300 MHz) reads A and B from DDR and writes C back.
 
-All three matrices are row-major in DDR; the host does no tiling.
-
-DART + a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
+DART with a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
 
 ## Quick start
 
@@ -102,6 +119,25 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 `BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
 
+## How the time is measured
+
+`cmt_<n>_300/app_linux/main.cpp` does the following in every run:
+
+1. Writes A and B, row-major, to their DDR buffers and clears the C buffer. The buffers are in the
+   reserved 32 MB region, mapped uncached through `/dev/mem`.
+2. Computes the reference C on one Cortex-A72 core with NEON code, three times. The best time is
+   the A72 result.
+3. Resets the AIE partition (`XAie_PartitionInitialize`), loads and configures the graph
+   (`mm_graph.init()`) and starts it (`mm_graph.run(1)`). The AIE cores then wait for data.
+4. **Starts the timer** (`CLOCK_MONOTONIC_RAW`) and writes `ap_start` to `dma_hls`.
+5. Reads the `dma_hls` control register in a loop, without sleeping, and **stops the timer** when
+   `ap_done` is set. All of C is in DDR at that point, so there is no separate wait for the graph.
+6. Compares every element of C with the reference.
+
+The DART time therefore includes reading A and B from DDR, reordering B in the PL, the AIE
+computation and writing C to DDR. It does not include steps 1 to 3. Because step 3 configures the
+AIE array from scratch, the program can be run repeatedly without rebooting.
+
 ## If something fails
 
 | Problem | What to do |
@@ -133,3 +169,25 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 `make baremetal SIZE=<n>` builds an SD card image that runs the same test without Linux. It also
 needs `BSP` in `settings.sh`.
+
+## Paper
+
+J. Nunez-Yanez and A. Khalili, "DART: GEMM Streaming Accelerator Design on Versal AIE-ML Edge
+Devices with DMA-Descriptor-Retiled Tensors," accepted at the 35th Euromicro International
+Conference on Parallel, Distributed, and Network-Based Processing
+([PDP 2027](https://www.pdp2027.org)), Barcelona, Spain, March 2027.
+
+The link to the published paper will be added here when it is available. If you use DART, please
+cite:
+
+```bibtex
+@inproceedings{dart2027,
+  author    = {Nunez-Yanez, Jose and Khalili, Abdolvahab},
+  title     = {{DART}: {GEMM} Streaming Accelerator Design on {Versal} {AIE-ML} Edge Devices with
+               {DMA}-Descriptor-Retiled Tensors},
+  booktitle = {35th Euromicro International Conference on Parallel, Distributed, and
+               Network-Based Processing (PDP)},
+  year      = {2027},
+  note      = {Accepted}
+}
+```
