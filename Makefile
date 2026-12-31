@@ -18,13 +18,13 @@ APP   := $(D)/app_linux/build/dart_linux.elf
 BOOT  := $(D)/linux_boot/BOOT.BIN
 BMELF := $(D)/app/build/dart_app_component.elf
 
-.PHONY: help platform pack-platform check-env csim aie aiesim hls link app boot all deploy run baremetal clean
+.PHONY: help platform check-env csim aie aiesim hls link app boot all deploy run baremetal clean
 .DELETE_ON_ERROR:
 
 help:
 	@echo "usage: make <target> [SIZE=256|512|1024]     (now: SIZE=$(SIZE))"
 	@echo
-	@echo "  platform    download the TE0950 platform into platform/"
+	@echo "  platform    unpack the TE0950 platform in platform/"
 	@echo "  check-env   check the tools and paths of settings.sh"
 	@echo "Tests without a board:"
 	@echo "  csim        C simulation of the PL data mover"
@@ -37,11 +37,7 @@ help:
 	@echo "Other:         baremetal (SD image without Linux)  clean"
 
 platform:
-	@$(S)/platform.sh get
-
-# For maintainers: makes the release files from the platform in PLATFORM.
-pack-platform:
-	@$(S)/platform.sh pack
+	@$(S)/platform.sh
 
 check-env:
 	@$(S)/check_env.sh

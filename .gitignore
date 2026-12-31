@@ -11,7 +11,7 @@
 !/platform/
 /platform/*
 !/platform/README.md
-!/platform/*.sha256
+!/platform/base_pfm_ve2302.zip
 !/cmt_256_300/
 !/cmt_512_300/
 !/cmt_1024_300/

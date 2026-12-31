@@ -22,7 +22,7 @@ DART + a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
 ```bash
 git clone https://github.com/eejlny/DART && cd DART
 cp settings.sh.example settings.sh      # then edit the paths
-make platform                           # downloads the TE0950 platform
+make platform                           # unpacks the TE0950 platform
 make check-env                          # shows what is missing
 
 make csim   SIZE=256                    # test the PL data mover (C simulation)
@@ -42,8 +42,8 @@ To test on the board, see [below](#test-on-the-te0950-board). `SIZE` is 256 (def
 | TE0950 platform `base_pfm_ve2302` (`make platform`) | everything except `csim` |
 | TE0950 with an SD card that already boots PetaLinux with the AI Engine driver | board test |
 
-The platform is a download of this repository's releases, see [platform/README.md](platform/README.md).
-The PetaLinux image is not included.
+The platform is described in [platform/README.md](platform/README.md). The PetaLinux image is not
+included.
 
 ## Test without a board
 
@@ -121,7 +121,7 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 | Path | Contents |
 |---|---|
 | `Makefile`, `scripts/` | build and test flow |
-| `platform/` | TE0950 platform: description and download location |
+| `platform/` | TE0950 platform (`base_pfm_ve2302.zip`) and its description |
 | `settings.sh.example` | template for the tool and platform paths |
 | `cmt_<n>_300/aie` | AIE graph and `matmult_block` kernel; `scripts/generate_stimulus_tiling.py` writes `data/` (A, B, reference C) |
 | `cmt_<n>_300/pl` | `dma_hls` HLS source, testbench and config |
