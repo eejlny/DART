@@ -1,6 +1,7 @@
+# Run by scripts/link.sh, which sets ROUTED_DCP, when the v++ link misses timing.
 # Post-route physical optimization of the routed v++ checkpoint (WNS -0.032 ns at 300 MHz,
 # failing paths: dma_hls dataflow ap_done -> ap_sync ready registers).
-open_checkpoint /mnt/tmp/dart/hls_2025_2/b1burst_1024_300/link/binary_container_1/binary_container_1/vivado/vpl/prj/prj.runs/impl_1/vu_sys_wrapper_routed.dcp
+open_checkpoint $::env(ROUTED_DCP)
 report_timing_summary -no_header -no_detailed_paths -file before.rpt
 phys_opt_design -directive AggressiveExplore
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]

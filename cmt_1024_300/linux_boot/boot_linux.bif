@@ -4,23 +4,23 @@ all:
 {
     image
     {
-        { type=bootimage, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/package/package.build/package/system.pdi }
+        { type=bootimage, file=@DIR@/package/package.build/package/system.pdi }
     }
     image
     {
         name=aie_dev_part, id=0x18800000
-        { type=cdo, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/package/package.build/package/libadf/sw/aie.cdo.device.partition.reset.bin }
+        { type=cdo, file=@DIR@/package/package.build/package/libadf/sw/aie.cdo.device.partition.reset.bin }
     }
     image
     {
         name=aie_image, id=0x18800000
-        { type=cdo, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/package/package/aie.merged.cdo.bin }
+        { type=cdo, file=@DIR@/package/package/aie.merged.cdo.bin }
     }
     image
     {
         name=default_subsys, id=0x1c000000
-        { type=raw, load=0x00001000, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/linux_boot/system.dtb }
-        { core=a72-0, exception_level=el-3, trustzone, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/linux_boot/bl31.elf }
-        { core=a72-0, exception_level=el-2, file=/mnt/tmp/dart/hls_2025_2/cmt_1024_300/linux_boot/u-boot.elf }
+        { type=raw, load=0x00001000, file=@DIR@/linux_boot/system.dtb }
+        { core=a72-0, exception_level=el-3, trustzone, file=@DIR@/linux_boot/bl31.elf }
+        { core=a72-0, exception_level=el-2, file=@DIR@/linux_boot/u-boot.elf }
     }
 }

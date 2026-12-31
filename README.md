@@ -6,16 +6,51 @@ Versal VE2302 (TE0950 board), as one row of 32 PEs. For each 64-row block of C, 
 computes a 64 x N/32 slice, accumulating over K in chunks.
 
 - **A**: one PLIO fills a double-buffered memory-tile buffer (`matA_buf`), which retiles the
-  row-major A for the kernels and broadcasts it to all 32 tiles. A is sent row-major from DDR,
-  with no host-side tiling.
-- **B**: one PLIO per tile (32), pre-tiled on the host.
+  row-major A for the kernels and broadcasts it to all 32 tiles.
+- **B**: one PLIO per tile (32). `dma_hls` reads B row-major from DDR and puts it in kernel
+  order with a small LUTRAM buffer.
 - **C**: the 32 slices are collected in the memory tiles (`c_grp` -> `c_all`) and leave as
   row-major 64-row blocks on one 128-bit PLIO (`outC`).
 - **PL**: `dma_hls` (HLS, 300 MHz) reads A and B from DDR and writes C back.
 
+All three matrices are row-major in DDR; the host does no tiling.
+
 DART + a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
 
-## AIE simulation (C exact against the reference in all three)
+## Quick start
+
+```bash
+git clone https://github.com/eejlny/DART && cd DART
+cp settings.sh.example settings.sh      # then edit the paths
+make check-env                          # shows what is missing
+
+make csim   SIZE=256                    # test the PL data mover (C simulation)
+make aiesim SIZE=256                    # test the AIE graph (compile, simulate, check C)
+```
+
+To test on the board, see [below](#test-on-the-te0950-board). `SIZE` is 256 (default), 512 or
+1024. Start with 256: the 1024 AIE simulation alone takes over an hour. `make` lists all targets.
+
+## Requirements
+
+| What | Needed for |
+|---|---|
+| Linux build machine, Bash, GNU make, Python 3 with numpy | everything |
+| Vitis 2024.2 | AIE compiler, AIE simulator, Arm compilers |
+| Vitis and Vivado 2025.2 | HLS, link, package, boot image |
+| Vitis platform (`.xpfm`) for the TE0950 | everything except `csim` |
+| TE0950 with an SD card that already boots PetaLinux with the AI Engine driver | board test |
+
+The platform and the PetaLinux image are not part of this repository.
+
+## Test without a board
+
+| Command | What it tests | Pass |
+|---|---|---|
+| `make csim SIZE=<n>` | `dma_hls` sends A, sends B and writes C correctly to memory | `TEST PASSED` |
+| `make aiesim SIZE=<n>` | the AIE graph: every element of C against a numpy reference | `TEST PASSED` |
+
+Both return a non-zero exit code on failure. Expected `aiesim` times:
 
 | Size | First C (µs) | Last C (µs) |
 |---|---|---|
@@ -23,30 +58,74 @@ DART + a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
 | 512  | 46.6 | 207.5 |
 | 1024 | 154.0 | 1836.7 |
 
+## Test on the TE0950 board
+
+1. **Build** the boot image and the test program:
+   ```bash
+   make all SIZE=256
+   ```
+   This creates `cmt_256_300/linux_boot/BOOT.BIN` and `cmt_256_300/app_linux/build/dart_linux.elf`.
+   If the link misses timing at 300 MHz, a post-route optimization runs automatically.
+
+2. **Boot** the board with the new image. On the boot partition of the PetaLinux SD card, back up
+   the existing `BOOT.BIN`, copy the new one in its place, and boot. `BOOT.BIN` holds the PL
+   design, the AIE configuration and a device tree that reserves 32 MB at 0x7a000000 for the
+   matrices. The root file system is expected in the second partition (`/dev/mmcblk0p2`).
+
+3. **Copy and run** the test over ssh:
+   ```bash
+   make deploy SIZE=256 BOARD=root@<board ip>
+   make run    SIZE=256 BOARD=root@<board ip> RUNS=10
+   ```
+   Without a network, copy `dart_linux.elf`, `aie_work/` and `scripts/run_board.sh` into one folder
+   on the board and run `sh run_board.sh 10` there as root.
+
+Each run checks all of C against a Cortex-A72 NEON reference. The script stops at the first
+failure; otherwise it prints the median, minimum and maximum and writes `results.csv`:
+
+```
+run 1: PASSED  DART <ms> ms  A72 <ms> ms
+...
+ALL TESTS PASSED
+DART  median <ms> ms  min <ms>  max <ms>  (10 runs)
+```
+
+Expected times, from the start of `dma_hls` until C is in DDR:
+
+| Size | DART (ms) | A72 NEON, 1 core (ms) |
+|---|---|---|
+| 256  | 0.065 | 4.83 |
+| 512  | 0.389 | 45.82 |
+| 1024 | 2.697 | 2997 |
+
+`BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
+
+## If something fails
+
+| Problem | What to do |
+|---|---|
+| `settings64.sh not found`, `platform not found` | fix the path in `settings.sh`, check with `make check-env` |
+| A build step fails | the error names the log file to read |
+| `register map changed` | HLS moved the `dma_hls` registers: update the offsets in `app*/main.cpp` |
+| Package step fails | put your own options in `cmt_<n>_300/package/package.cfg`; it replaces the defaults |
+| `/dev/aie0 not found` on the board | the board did not boot with this `BOOT.BIN`, or its kernel has no AI Engine driver |
+| `dma_hls is busy` | reboot the board |
+
+`make clean SIZE=<n>` removes all build outputs of one size.
+
 ## Layout
 
 | Path | Contents |
 |---|---|
+| `Makefile`, `scripts/` | build and test flow |
+| `settings.sh.example` | template for the tool and platform paths |
 | `cmt_<n>_300/aie` | AIE graph and `matmult_block` kernel; `scripts/generate_stimulus_tiling.py` writes `data/` (A, B, reference C) |
 | `cmt_<n>_300/pl` | `dma_hls` HLS source, testbench and config |
 | `cmt_<n>_300/link/link.cfg` | v++ link config (300 MHz, stream connections) |
-| `cmt_<n>_300/app` | bare-metal host with the A72 NEON GEMM reference |
-| `cmt_<n>_300/app_linux` | PetaLinux host (`dart_linux.elf [aie_work_dir]`) |
-| `cmt_<n>_300/linux_boot` | ATF, U-Boot, device tree (32 MB no-map buffer region at 0x7a000000), `boot_linux.bif` |
-| `cmt_<n>_300/aiesim_result.txt` | aiesim output check |
-| `cmt_aie.sh`, `run_aiesim_cmt.sh` | AIE compile + aiesim + C check |
-| `build_clast.sh` | HLS + v++ link at 300 MHz (post-route phys_opt with `b1burst_1024_300/timing_fix/physopt.tcl` if timing fails) + SD image |
+| `cmt_<n>_300/app_linux` | PetaLinux test program |
+| `cmt_<n>_300/app` | bare-metal test program and the A72 NEON GEMM |
+| `cmt_<n>_300/linux_boot` | ATF, U-Boot, device tree and `boot_linux.bif` |
+| `cmt_<n>_300/aiesim_result.txt` | reference `aiesim` result |
 
-## Build
-
-Tools: Vitis 2024.2 (AIE) and 2025.2 (HLS, link, package).
-
-1. `python3 cmt_<n>_300/aie/scripts/generate_stimulus_tiling.py`
-2. `./cmt_aie.sh cmt_<n>_300`: AIE compile, aiesim and C check.
-3. `REUSE_AIE=1 ./build_clast.sh cmt_<n>_300`: HLS, v++ link, SD image.
-4. Linux: v++ `--package.defer_aie_run --package.no_image`, then bootgen with
-   `cmt_<n>_300/linux_boot/boot_linux.bif`.
-
-The scripts, `aie/aiecompiler.cfg` and `boot_linux.bif` use absolute paths of the original
-build machine (`/mnt/tmp/dart/hls_2025_2`, the VE2302 platform under
-`/mnt/tmp/workspace_2026_rc`, `/tools/Xilinx`), which have to be adapted elsewhere.
+`make baremetal SIZE=<n>` builds an SD card image that runs the same test without Linux. It also
+needs `BSP` in `settings.sh`.
