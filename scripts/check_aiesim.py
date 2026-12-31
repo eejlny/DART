@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Jose Nunez-Yanez
+# SPDX-License-Identifier: Apache-2.0
 """Compare the C stream written by aiesimulator with the reference.
 
 usage: check_aiesim.py <aie folder>     exit code 0 if every element matches

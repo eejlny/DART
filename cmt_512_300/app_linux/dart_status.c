@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jose Nunez-Yanez
+// SPDX-License-Identifier: Apache-2.0
 /*
  * dart_status.c : read-only snapshot of the DART hardware state (needs root).
  *

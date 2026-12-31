@@ -1,4 +1,6 @@
 #!/bin/sh
+# Copyright (c) 2026 Jose Nunez-Yanez
+# SPDX-License-Identifier: Apache-2.0
 # Runs on the TE0950 (as root), next to dart_linux.elf and aie_work/.
 # usage: ./run_board.sh [runs]     default: 10
 # Every run checks C element by element. Writes results.csv and full logs to run_<n>.log.

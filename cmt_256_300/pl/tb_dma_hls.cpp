@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jose Nunez-Yanez
+// SPDX-License-Identifier: Apache-2.0
 // C-simulation testbench for the single-stream C output path of dma_hls (cmt_256_300).
 // The AIE side is modelled by a pre-filled strmInp_from_C carrying a known pattern.
 // The test checks that matC holds exactly that stream, that the stream was fully

@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (c) 2026 Jose Nunez-Yanez
+# SPDX-License-Identifier: Apache-2.0
 # Unpacks the TE0950 platform stored in platform/. usage: platform.sh
 set -euo pipefail
 . "$(dirname "$0")/common.sh"

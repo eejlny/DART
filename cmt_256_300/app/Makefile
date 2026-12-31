@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Jose Nunez-Yanez
+# SPDX-License-Identifier: Apache-2.0
 # DART 256 bare-metal host (A72 core 0), Vitis 2024.2 toolchain, same flags and
 # libraries as dart_app_component, but built consistently against the 256 BSP
 # and THIS folder's AIE build (graph headers and the generated aie_control.cpp).

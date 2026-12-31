@@ -191,3 +191,8 @@ cite:
   note      = {Accepted}
 }
 ```
+
+## License
+
+Copyright (c) 2026 Jose Nunez-Yanez. Licensed under the [Apache License 2.0](LICENSE), except for the
+files listed in [THIRD_PARTY.md](THIRD_PARTY.md).
