@@ -11,11 +11,16 @@ other projects and keep their own licences. The Apache licence of DART does not 
 | `cmt_<n>_300/linux_boot/system*.dts`, `system.dtb` | device tree of the TE0950 PetaLinux system, with a reserved memory region added for DART | from AMD/Xilinx device-tree sources, which are GPL-2.0 |
 | `platform/base_pfm_ve2302.zip` | TE0950 platform, made with AMD Vivado and Vitis | AMD tool output, IP configuration and firmware under AMD's terms; the device-tree files in it are GPL-2.0 (see their headers) |
 
-`u-boot.elf` and `bl31.elf` are unmodified binaries from the PetaLinux system of the board. Their
-sources are published by AMD:
+Both binaries come from the Linux system of the board, which is AMD's Versal common image 2024.1
+(`xilinx-versal-common-v2024.1`) with another `bl31.elf`:
 
-- U-Boot: <https://github.com/Xilinx/u-boot-xlnx>
-- Arm Trusted Firmware-A: <https://github.com/Xilinx/arm-trusted-firmware>
+- `u-boot.elf` is the one of the common image. Source: <https://github.com/Xilinx/u-boot-xlnx>, tag
+  `xlnx_rebase_v2024.01_2024.1`.
+- `bl31.elf` replaces the one of the common image. It is the file of
+  [GFADES_TRAINING/versal_test](https://github.com/eejlny/GFADES_TRAINING/tree/main/versal_test),
+  without its debug sections. With the original file the TE0950 hung during boot; the reason is not
+  known. This one is a debug build (`DEBUG=1`) of commit `4f82b6134`. Source:
+  <https://github.com/Xilinx/arm-trusted-firmware>, tag `xlnx_rebase_v2.10_2024.1`.
 
 ## Arm Trusted Firmware-A
 

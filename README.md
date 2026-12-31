@@ -56,10 +56,11 @@ To test on the board, see [below](#test-on-the-te0950-board). `SIZE` is 256 (def
 | Linux build machine, Bash, GNU make, Python 3 with numpy | everything |
 | Vitis and Vivado 2024.2 | everything: AIE compiler and simulator, HLS, link, boot image, Arm compilers |
 | TE0950 platform `base_pfm_ve2302` (`make platform`) | everything except `csim` |
-| TE0950 with an SD card that already boots PetaLinux with the AI Engine driver | board test |
+| TE0950 with an SD card that boots Linux from AMD's Versal common image 2024.1 (PetaLinux, with the AI Engine driver) | board test |
 
-The platform is described in [platform/README.md](platform/README.md). The PetaLinux image is not
-included.
+The platform is described in [platform/README.md](platform/README.md). The Linux image is not
+included: the common image is a download from AMD. [GFADES_TRAINING/versal_test](https://github.com/eejlny/GFADES_TRAINING/tree/main/versal_test)
+describes how the SD card was first made.
 
 ## Test without a board
 
