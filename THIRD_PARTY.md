@@ -9,7 +9,7 @@ other projects and keep their own licences. The Apache licence of DART does not 
 | `cmt_<n>_300/linux_boot/u-boot.elf` | U-Boot 2024.01, AMD/Xilinx version | GPL-2.0, some files GPL-2.0+ |
 | `cmt_<n>_300/linux_boot/bl31.elf` | Arm Trusted Firmware-A 2.10, AMD/Xilinx version, commit `4f82b6134` | BSD-3-Clause, see below |
 | `cmt_<n>_300/linux_boot/system*.dts`, `system.dtb` | device tree of the TE0950 PetaLinux system, with a reserved memory region added for DART | from AMD/Xilinx device-tree sources, which are GPL-2.0 |
-| `platform/base_pfm_ve2302.zip` | TE0950 platform, made with AMD Vivado and Vitis | AMD tool output, IP configuration and firmware under AMD's terms; the device-tree files in it are GPL-2.0 (see their headers) |
+| `platform/base_pfm_ve2302.zip` | TE0950 platform, made by Jose Nunez-Yanez with AMD Vivado and Vitis | AMD tool output, IP configuration and firmware under AMD's terms; the device-tree files in it are GPL-2.0 (see their headers) |
 
 Both binaries come from the Linux system of the board, which is AMD's Versal common image 2024.1
 (`xilinx-versal-common-v2024.1`) with another `bl31.elf`:

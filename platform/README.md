@@ -1,7 +1,7 @@
 # TE0950 platform
 
 `base_pfm_ve2302.zip` is the Vitis platform for the Trenz TE0950 (VE2302) that all DART designs
-are built on. It was made with Vivado and Vitis 2024.2.
+are built on. It was made by Jose Nunez-Yanez with Vivado and Vitis 2024.2.
 
 ```bash
 make platform      # unpacks it here; the build scripts then find it without any setting
