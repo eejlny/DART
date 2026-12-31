@@ -41,8 +41,8 @@ WORK := $(AIE)/build/Work
 aie_work: | build
 	rm -rf build/aie_work
 	cd $(WORK) && for e in aie/*/Release/*; do \
-	  case $$e in */Release/[0-9]*_[0-9]*) [ "$${e##*/}" = "$$(basename $$(dirname $$(dirname $$e)))" ] && \
-	    mkdir -p $(CURDIR)/build/aie_work/$$(dirname $$e) && cp $$e $(CURDIR)/build/aie_work/$$e;; esac; done
+	  if [ "$${e##*/}" = "$$(basename $$(dirname $$(dirname $$e)))" ]; then \
+	    mkdir -p $(CURDIR)/build/aie_work/$$(dirname $$e) && cp $$e $(CURDIR)/build/aie_work/$$e || exit 1; fi; done
 	@echo "staged $$(find build/aie_work -type f | wc -l) core ELFs in build/aie_work"
 
 build/main.o: main.cpp $(AIE)/graph.h $(AIE)/graph.cpp $(AIE)/kernels.h $(APP)/gemm_a72.h build/include/xaiengine.h
