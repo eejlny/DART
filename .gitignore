@@ -8,6 +8,10 @@
 !/Makefile
 !/settings.sh.example
 !/scripts/
+!/platform/
+/platform/*
+!/platform/README.md
+!/platform/*.sha256
 !/cmt_256_300/
 !/cmt_512_300/
 !/cmt_1024_300/

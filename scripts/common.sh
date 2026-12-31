@@ -8,7 +8,7 @@ fi
 : "${VITIS_AIE:=/tools/Xilinx/Vitis/2024.2}"
 : "${VITIS_HW:=/tools/Xilinx/2025.2/Vitis}"
 : "${VIVADO_HW:=/tools/Xilinx/2025.2/Vivado}"
-: "${PLATFORM:=}"
+: "${PLATFORM:=$ROOT/platform/base_pfm_ve2302/base_pfm_ve2302.xpfm}"   # from "make platform"
 
 log() { echo "[$(date +%T)] $*"; }
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -27,8 +27,7 @@ run_with() {
 }
 
 need_platform() {
-  [ -n "$PLATFORM" ] || die "PLATFORM is not set: copy settings.sh.example to settings.sh and edit it"
-  [ -f "$PLATFORM" ] || die "platform not found: $PLATFORM"
+  [ -f "$PLATFORM" ] || die "platform not found: $PLATFORM (run 'make platform', or set PLATFORM in settings.sh)"
 }
 
 # design_dir <size>: folder of that design.

@@ -8,8 +8,8 @@ export VITIS_AIE=/tools/Xilinx/Vitis/2024.2
 export VITIS_HW=/tools/Xilinx/2025.2/Vitis
 export VIVADO_HW=/tools/Xilinx/2025.2/Vivado
 
-# Vitis platform (.xpfm) for the TE0950 / VE2302.
-export PLATFORM=/path/to/base_pfm_ve2302/export/base_pfm_ve2302/base_pfm_ve2302.xpfm
+# TE0950 platform: only needed if you do not use the one that "make platform" downloads.
+#export PLATFORM=/path/to/base_pfm_ve2302/export/base_pfm_ve2302/base_pfm_ve2302.xpfm
 
 # Only for "make baremetal": standalone BSP folder of the platform.
 #export BSP=/path/to/sw/standalone_psv_cortexa72_0

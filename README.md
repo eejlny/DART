@@ -22,6 +22,7 @@ DART + a fused row softmax is in [DART_SMX](https://github.com/eejlny/DART_SMX).
 ```bash
 git clone https://github.com/eejlny/DART && cd DART
 cp settings.sh.example settings.sh      # then edit the paths
+make platform                           # downloads the TE0950 platform
 make check-env                          # shows what is missing
 
 make csim   SIZE=256                    # test the PL data mover (C simulation)
@@ -38,10 +39,11 @@ To test on the board, see [below](#test-on-the-te0950-board). `SIZE` is 256 (def
 | Linux build machine, Bash, GNU make, Python 3 with numpy | everything |
 | Vitis 2024.2 | AIE compiler, AIE simulator, Arm compilers |
 | Vitis and Vivado 2025.2 | HLS, link, package, boot image |
-| Vitis platform (`.xpfm`) for the TE0950 | everything except `csim` |
+| TE0950 platform `base_pfm_ve2302` (`make platform`) | everything except `csim` |
 | TE0950 with an SD card that already boots PetaLinux with the AI Engine driver | board test |
 
-The platform and the PetaLinux image are not part of this repository.
+The platform is a download of this repository's releases, see [platform/README.md](platform/README.md).
+The PetaLinux image is not included.
 
 ## Test without a board
 
@@ -104,10 +106,11 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 | Problem | What to do |
 |---|---|
-| `settings64.sh not found`, `platform not found` | fix the path in `settings.sh`, check with `make check-env` |
+| `settings64.sh not found`, `platform not found` | run `make platform`, fix the paths in `settings.sh`, check with `make check-env` |
 | A build step fails | the error names the log file to read |
 | `register map changed` | HLS moved the `dma_hls` registers: update the offsets in `app*/main.cpp` |
-| Package step fails | put your own options in `cmt_<n>_300/package/package.cfg`; it replaces the defaults |
+| `missing boot component` | `v++ --package` failed: see `cmt_<n>_300/package/package.log` |
+| No output from the board | open a serial terminal on its USB/UART port at 115200 baud and look at the boot messages |
 | `/dev/aie0 not found` on the board | the board did not boot with this `BOOT.BIN`, or its kernel has no AI Engine driver |
 | `dma_hls is busy` | reboot the board |
 
@@ -118,6 +121,7 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 | Path | Contents |
 |---|---|
 | `Makefile`, `scripts/` | build and test flow |
+| `platform/` | TE0950 platform: description and download location |
 | `settings.sh.example` | template for the tool and platform paths |
 | `cmt_<n>_300/aie` | AIE graph and `matmult_block` kernel; `scripts/generate_stimulus_tiling.py` writes `data/` (A, B, reference C) |
 | `cmt_<n>_300/pl` | `dma_hls` HLS source, testbench and config |

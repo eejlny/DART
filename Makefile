@@ -18,12 +18,13 @@ APP   := $(D)/app_linux/build/dart_linux.elf
 BOOT  := $(D)/linux_boot/BOOT.BIN
 BMELF := $(D)/app/build/dart_app_component.elf
 
-.PHONY: help check-env csim aie aiesim hls link app boot all deploy run baremetal clean
+.PHONY: help platform pack-platform check-env csim aie aiesim hls link app boot all deploy run baremetal clean
 .DELETE_ON_ERROR:
 
 help:
 	@echo "usage: make <target> [SIZE=256|512|1024]     (now: SIZE=$(SIZE))"
 	@echo
+	@echo "  platform    download the TE0950 platform into platform/"
 	@echo "  check-env   check the tools and paths of settings.sh"
 	@echo "Tests without a board:"
 	@echo "  csim        C simulation of the PL data mover"
@@ -34,6 +35,13 @@ help:
 	@echo "  run         run it there RUNS times (now: $(RUNS))      BOARD=root@<ip>"
 	@echo "Single steps:  aie  hls  link  app  boot"
 	@echo "Other:         baremetal (SD image without Linux)  clean"
+
+platform:
+	@$(S)/platform.sh get
+
+# For maintainers: makes the release files from the platform in PLATFORM.
+pack-platform:
+	@$(S)/platform.sh pack
 
 check-env:
 	@$(S)/check_env.sh
@@ -86,5 +94,5 @@ baremetal: $(XSA)
 
 clean:
 	rm -rf $(D)/aie/{build,data,aiesim_out} $(D)/pl/{w,build} $(D)/app/build $(D)/app_linux/build $(D)/timing_fix
-	rm -rf $(D)/package/{package,package.build,package.gen.cfg,boot_linux.bif} $(D)/linux_boot/BOOT.BIN
+	rm -rf $(D)/package/{package,package.build,boot_linux.bif} $(D)/linux_boot/BOOT.BIN
 	find $(D)/link -mindepth 1 ! -name link.cfg -delete
