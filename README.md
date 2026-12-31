@@ -117,6 +117,9 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 | 512  | 0.389 | 42.3 |
 | 1024 | 2.697 | 358 |
 
+The 256 design was also built with Vitis 2024.2 alone and gives the same times on the board. The 512 and
+1024 times were measured with HLS and link of Vitis 2025.2.
+
 `BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
 
 ## How the time is measured
