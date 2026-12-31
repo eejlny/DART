@@ -113,12 +113,12 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 | Size | DART (ms) | A72 NEON, 1 core (ms) |
 |---|---|---|
-| 256  | 0.065 | 4.88 |
-| 512  | 0.389 | 42.3 |
-| 1024 | 2.697 | 358 |
+| 256  | 0.065 | 4.80 |
+| 512  | 0.392 | 39.5 |
+| 1024 | 2.708 | 362 |
 
-The 256 design was also built with Vitis 2024.2 alone and gives the same times on the board. The 512 and
-1024 times were measured with HLS and link of Vitis 2025.2.
+These are medians of 10 runs, with all the steps built with Vitis 2024.2. The logs are in `board_runs/`.
+The A72 times vary by a few percent between runs.
 
 `BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
 
@@ -169,6 +169,7 @@ AIE array from scratch, the program can be run repeatedly without rebooting.
 | `cmt_<n>_300/app` | bare-metal test program and the A72 NEON GEMM |
 | `cmt_<n>_300/linux_boot` | ATF, U-Boot, device tree and `boot_linux.bif` |
 | `cmt_<n>_300/aiesim_result.txt` | reference `aiesim` result |
+| `board_runs` | results and logs of the board tests |
 
 `make baremetal SIZE=<n>` builds an SD card image that runs the same test without Linux. It also
 needs `BSP` in `settings.sh`.

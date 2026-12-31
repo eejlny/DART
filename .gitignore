@@ -2,6 +2,7 @@
 # row-major in the memory tiles) and the scripts they use. The other variants in this folder
 # and all build outputs stay local.
 /*
+!/board_runs/
 !/.gitignore
 !/.gitattributes
 !/README.md

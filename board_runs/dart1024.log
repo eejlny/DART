@@ -1,0 +1,440 @@
+##### run 1
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 369.928 ms
+  SW run 2: 364.731 ms
+  SW run 3: 364.428 ms
+SW (A72 NEON, 1 core): best 364.428 ms, avg 366.362 ms over 3 runs, 2.946 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.710 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   364.428 ms      2.946 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.710 ms    396.266 GMAC/s
+  Speedup HW vs SW (best SW run)    :    134.49 x
+Total program time (incl. SW reference and check): 5351.456 ms
+##### run 2
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 370.080 ms
+  SW run 2: 364.567 ms
+  SW run 3: 364.814 ms
+SW (A72 NEON, 1 core): best 364.567 ms, avg 366.487 ms over 3 runs, 2.945 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.704 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   364.567 ms      2.945 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.704 ms    397.029 GMAC/s
+  Speedup HW vs SW (best SW run)    :    134.80 x
+Total program time (incl. SW reference and check): 1252.162 ms
+##### run 3
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 364.894 ms
+  SW run 2: 359.503 ms
+  SW run 3: 359.906 ms
+SW (A72 NEON, 1 core): best 359.503 ms, avg 361.434 ms over 3 runs, 2.987 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.704 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   359.503 ms      2.987 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.704 ms    397.034 GMAC/s
+  Speedup HW vs SW (best SW run)    :    132.93 x
+Total program time (incl. SW reference and check): 1231.129 ms
+##### run 4
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 368.004 ms
+  SW run 2: 363.326 ms
+  SW run 3: 363.091 ms
+SW (A72 NEON, 1 core): best 363.091 ms, avg 364.807 ms over 3 runs, 2.957 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.709 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   363.091 ms      2.957 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.709 ms    396.427 GMAC/s
+  Speedup HW vs SW (best SW run)    :    134.05 x
+Total program time (incl. SW reference and check): 1240.846 ms
+##### run 5
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 366.052 ms
+  SW run 2: 361.242 ms
+  SW run 3: 360.921 ms
+SW (A72 NEON, 1 core): best 360.921 ms, avg 362.738 ms over 3 runs, 2.975 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.707 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   360.921 ms      2.975 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.707 ms    396.597 GMAC/s
+  Speedup HW vs SW (best SW run)    :    133.31 x
+Total program time (incl. SW reference and check): 1234.702 ms
+##### run 6
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 364.670 ms
+  SW run 2: 359.203 ms
+  SW run 3: 359.269 ms
+SW (A72 NEON, 1 core): best 359.203 ms, avg 361.047 ms over 3 runs, 2.989 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.707 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   359.203 ms      2.989 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.707 ms    396.721 GMAC/s
+  Speedup HW vs SW (best SW run)    :    132.72 x
+Total program time (incl. SW reference and check): 1229.965 ms
+##### run 7
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 366.879 ms
+  SW run 2: 361.163 ms
+  SW run 3: 361.143 ms
+SW (A72 NEON, 1 core): best 361.143 ms, avg 363.061 ms over 3 runs, 2.973 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.708 ms, ctrl=0x0000000e
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   361.143 ms      2.973 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.708 ms    396.444 GMAC/s
+  Speedup HW vs SW (best SW run)    :    133.34 x
+Total program time (incl. SW reference and check): 1236.556 ms
+##### run 8
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 366.264 ms
+  SW run 2: 361.184 ms
+  SW run 3: 360.943 ms
+SW (A72 NEON, 1 core): best 360.943 ms, avg 362.797 ms over 3 runs, 2.975 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.707 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   360.943 ms      2.975 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.707 ms    396.689 GMAC/s
+  Speedup HW vs SW (best SW run)    :    133.35 x
+Total program time (incl. SW reference and check): 1235.443 ms
+##### run 9
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 369.905 ms
+  SW run 2: 364.922 ms
+  SW run 3: 364.590 ms
+SW (A72 NEON, 1 core): best 364.590 ms, avg 366.472 ms over 3 runs, 2.945 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.708 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   364.590 ms      2.945 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.708 ms    396.501 GMAC/s
+  Speedup HW vs SW (best SW run)    :    134.63 x
+Total program time (incl. SW reference and check): 1246.027 ms
+##### run 10
+[AIE ERROR] XAie_LinuxIO_RunOp():1754: Linux backend does not support operation 11
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+Starting DART GEMM hardware test (Linux) with A72 NEON reference
+GLOBAL_M=1024 GLOBAL_K=1024 GLOBAL_N=1024  (must match the AIE/PL build)
+Physical buffers: A=0x7a000000 B=0x7a200000 C=0x7a400000, SW_REPEAT=3
+------------------------------------
+Filling A/B test data
+Done
+Computing reference on the Cortex-A72 (NEON assembly, 1 core, packed-B tiling)
+  SW run 1: 367.407 ms
+  SW run 2: 362.193 ms
+  SW run 3: 362.259 ms
+SW (A72 NEON, 1 core): best 362.193 ms, avg 363.953 ms over 3 runs, 2.965 GMAC/s (best)
+NEON self-check vs plain C (8 rows): OK (0 mismatches)
+dma_hls ctrl before configuration = 0x00000004 (idle bit expected set)
+Configuring dma_hls pointers (with readback)
+Pointer readback: OK (0 mismatches)
+Resetting AIE partition
+Graph initialization (core ELFs from ./aie_work)
+Loading elfs of graph mm_graph...
+Initializing graph mm_graph...
+Resetting cores of graph mm_graph...
+Configuring DMAs of graph mm_graph...
+Configuring PL-Interface for graph mm_graph...
+Done
+Enable graph
+Set 1 iterations for the core(s) of graph mm_graph
+Enabling core(s) of graph mm_graph
+Starting dma_hls
+  dma_hls completed after 2.713 ms, ctrl=0x00000006
+Done
+Checking output data:
+TEST PASSED: DART GEMM output matches the A72 NEON reference
+------------------------------------
+Performance, 1024x1024x1024 int16 GEMM (1073.7 M MAC):
+  SW  A72 NEON, 1 core, D-cache on :   362.193 ms      2.965 GMAC/s
+  HW  AIE + PL (dma_hls start->done):     2.713 ms    395.749 GMAC/s
+  Speedup HW vs SW (best SW run)    :    133.49 x
+Total program time (incl. SW reference and check): 1238.605 ms
