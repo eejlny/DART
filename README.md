@@ -102,6 +102,25 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 `BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
 
+## How the time is measured
+
+`cmt_<n>_300/app_linux/main.cpp` does the following in every run:
+
+1. Writes A and B, row-major, to their DDR buffers and clears the C buffer. The buffers are in the
+   reserved 32 MB region, mapped uncached through `/dev/mem`.
+2. Computes the reference C on one Cortex-A72 core with NEON code, three times. The best time is
+   the A72 result.
+3. Resets the AIE partition (`XAie_PartitionInitialize`), loads and configures the graph
+   (`mm_graph.init()`) and starts it (`mm_graph.run(1)`). The AIE cores then wait for data.
+4. **Starts the timer** (`CLOCK_MONOTONIC_RAW`) and writes `ap_start` to `dma_hls`.
+5. Reads the `dma_hls` control register in a loop, without sleeping, and **stops the timer** when
+   `ap_done` is set. All of C is in DDR at that point, so there is no separate wait for the graph.
+6. Compares every element of C with the reference.
+
+The DART time therefore includes reading A and B from DDR, reordering B in the PL, the AIE
+computation and writing C to DDR. It does not include steps 1 to 3. Because step 3 configures the
+AIE array from scratch, the program can be run repeatedly without rebooting.
+
 ## If something fails
 
 | Problem | What to do |
