@@ -113,9 +113,9 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 
 | Size | DART (ms) | A72 NEON, 1 core (ms) |
 |---|---|---|
-| 256  | 0.065 | 4.83 |
-| 512  | 0.389 | 45.82 |
-| 1024 | 2.697 | 2997 |
+| 256  | 0.065 | 4.88 |
+| 512  | 0.389 | 42.3 |
+| 1024 | 2.697 | 358 |
 
 `BOOT.BIN` and the test program must have the same `SIZE`: to test another size, repeat all steps.
 
@@ -126,7 +126,7 @@ Expected times, from the start of `dma_hls` until C is in DDR:
 1. Writes A and B, row-major, to their DDR buffers and clears the C buffer. The buffers are in the
    reserved 32 MB region, mapped uncached through `/dev/mem`.
 2. Computes the reference C on one Cortex-A72 core with NEON code, three times. The best time is
-   the A72 result.
+   the A72 result. It includes packing B into 16-column panels, which avoids cache misses.
 3. Resets the AIE partition (`XAie_PartitionInitialize`), loads and configures the graph
    (`mm_graph.init()`) and starts it (`mm_graph.run(1)`). The AIE cores then wait for data.
 4. **Starts the timer** (`CLOCK_MONOTONIC_RAW`) and writes `ap_start` to `dma_hls`.
