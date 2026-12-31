@@ -19,8 +19,8 @@ To use a copy from somewhere else, set `PLATFORM` in `settings.sh`.
 Linux comes from the PetaLinux SD card and the boot files in `cmt_<n>_300/linux_boot`.
 `make baremetal` needs a separate standalone BSP.
 
-Vitis 2025.2 warns that a platform made with 2024.2 is not supported. The DART builds use this
-combination; the warning can be ignored.
+The DART designs are built with the same version, 2024.2. Vitis 2025.2 also works, but warns that a
+platform made with 2024.2 is not supported.
 
 ## Use another platform
 

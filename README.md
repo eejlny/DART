@@ -54,8 +54,7 @@ To test on the board, see [below](#test-on-the-te0950-board). `SIZE` is 256 (def
 | What | Needed for |
 |---|---|
 | Linux build machine, Bash, GNU make, Python 3 with numpy | everything |
-| Vitis 2024.2 | AIE compiler, AIE simulator, Arm compilers |
-| Vitis and Vivado 2025.2 | HLS, link, package, boot image |
+| Vitis and Vivado 2024.2 | everything: AIE compiler and simulator, HLS, link, boot image, Arm compilers |
 | TE0950 platform `base_pfm_ve2302` (`make platform`) | everything except `csim` |
 | TE0950 with an SD card that already boots PetaLinux with the AI Engine driver | board test |
 
